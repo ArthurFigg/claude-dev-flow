@@ -12,12 +12,12 @@ Por que: Google roda mutacao em toda mudanca, no code review, so nas linhas muda
 """
 
 import hashlib
-import json
-import re
 import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+from saida_ia import extrair_lista_de_objetos
 
 LIMITE_SEGUNDOS = 300
 
@@ -32,15 +32,15 @@ class Mutante:
 
 def ler_mutantes(texto: str) -> list[Mutante]:
     """Le a lista JSON que o agy imprimiu, tolerando cerca ``` e texto em volta."""
-    texto = re.sub(r"^```(?:json)?\s*|\s*```$", "", texto.strip())
-    inicio = texto.find("[")
-    if inicio < 0:
+    try:
+        itens = extrair_lista_de_objetos(
+            texto, campos=("arquivo", "original", "mutante")
+        )
+    except ValueError:
         return []
-    itens = json.JSONDecoder().raw_decode(texto[inicio:])[0]
     return [
         Mutante(i["arquivo"], i["original"], i["mutante"], i.get("descricao", ""))
         for i in itens
-        if {"arquivo", "original", "mutante"} <= i.keys()
     ]
 
 
@@ -97,7 +97,7 @@ def main() -> int:
     mutantes = ler_mutantes(saida_agy.read_text(encoding="utf-8"))
     if not mutantes:
         print("NENHUM ERRO LIDO da saida do agy")
-        return 0
+        return 1
     if not testes_passam(comando, raiz):
         print("TESTES JA FALHAM sem nenhum erro aplicado — nada a medir")
         return 0

@@ -65,3 +65,12 @@ def test_rodar_mutante_devolve_arquivo_original(projeto):
     antes = (projeto / "conta.py").read_bytes()
     rodar_mutante(projeto, Mutante("conta.py", ">= 18", "> 18", ""), COMANDO_TESTE)
     assert (projeto / "conta.py").read_bytes() == antes
+
+
+def test_ler_mutantes_com_colchete_solto_antes_acha_a_lista_certa():
+    texto = 'veja [nota]: [{"arquivo": "a.py", "original": "o", "mutante": "m"}] fim'
+    assert len(ler_mutantes(texto)) == 1
+
+
+def test_ler_mutantes_com_lista_de_textos_soltos_retorna_vazio():
+    assert ler_mutantes('["a", "b", "c"]') == []
