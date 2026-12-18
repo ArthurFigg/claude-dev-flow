@@ -249,7 +249,7 @@ So com as 3 camadas do PASSO 5 aprovadas. O usuario aprova o commit **depois** d
 evidencia, nao antes — a parada humana vem depois da prova (pesquisa de 09/10). Formato
 inspirado na matriz de rastreabilidade (criterio -> teste -> resultado) e no guia da
 Factory pra PR de agente ("liste o que rodou e o que nao rodou"; registro de maquina vale
-mais que alegacao). Material: `claude/pesquisas/2026-10-10-relatorio-pos-implementar/`.
+mais que alegacao). Material: `claude/pesquisas/fluxo-specs/relatorio-pos-implementar/`.
 
 1. Crie a pasta (`mkdir -p .claude/specs/_relatorios`), rode o comando de teste com saida
    por teste e grave a saida crua:
